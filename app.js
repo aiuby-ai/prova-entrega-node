@@ -1,6 +1,7 @@
 const VERSION = process.env.APP_VERSION || '2'
 const handler = (req, res) => {
   if (req.url === '/healthz') { res.writeHead(200, { 'content-type': 'text/plain' }); return res.end('ok') }
+  if (req.url === '/versao') { res.writeHead(200, { 'content-type': 'text/plain' }); return res.end(VERSION) }
   if (req.url.startsWith('/soma')) {
     const q = new URL(req.url, 'http://x').searchParams
     const ra = q.get('a'), rb = q.get('b')
