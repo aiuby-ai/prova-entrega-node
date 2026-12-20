@@ -3,7 +3,14 @@ const handler = (req, res) => {
   if (req.url === '/healthz') { res.writeHead(200, { 'content-type': 'text/plain' }); return res.end('ok') }
   if (req.url.startsWith('/soma')) {
     const q = new URL(req.url, 'http://x').searchParams
-    const total = eval(q.get('a') + '+' + q.get('b'))
+    const ra = q.get('a'), rb = q.get('b')
+    const a = ra === null || ra.trim() === '' ? NaN : Number(ra)
+    const b = rb === null || rb.trim() === '' ? NaN : Number(rb)
+    if (!Number.isFinite(a) || !Number.isFinite(b)) {
+      res.writeHead(400, { 'content-type': 'application/json' })
+      return res.end(JSON.stringify({ error: 'a e b devem ser números' }))
+    }
+    const total = a + b
     res.writeHead(200, { 'content-type': 'application/json' })
     return res.end(JSON.stringify({ total }))
   }
